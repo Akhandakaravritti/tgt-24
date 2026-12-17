@@ -64,7 +64,7 @@ export const PdfsView: React.FC = () => {
 
             <div className="flex flex-wrap gap-2.5 pt-2 border-t border-slate-100">
               <a
-                href={`/pdfs/${pdf.file}`}
+                href={`./pdfs/${pdf.file}`}
                 download={pdf.file}
                 className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm py-2.5 px-4 transition"
               >
@@ -72,7 +72,7 @@ export const PdfsView: React.FC = () => {
                 <span>PDF डाउनलोड करें</span>
               </a>
               <a
-                href={`/pdfs/${pdf.file}`}
+                href={`./pdfs/${pdf.file}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-bold text-xs sm:text-sm py-2.5 px-3.5 transition"

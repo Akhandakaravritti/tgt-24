@@ -32,9 +32,8 @@ node scripts/generate_pdfs.mjs
    gh pr create --base main --head staging --title "release: UP TGT 24 Dec 2026 Portal"
    ```
 
-## Vercel पर GitHub Actions से होस्टिंग (Setup)
-`.github/workflows/deploy.yml` पहले से तैयार है। अपने GitHub रिपॉजिटरी की **Settings → Secrets and variables → Actions** में केवल ये 3 Secrets जोड़ें:
-1. `VERCEL_TOKEN` (Vercel Dashboard → Account Settings → Tokens)
-2. `VERCEL_ORG_ID` (`npx vercel link` से `.vercel/project.json` में प्राप्त)
-3. `VERCEL_PROJECT_ID` (`npx vercel link` से `.vercel/project.json` में प्राप्त)
-जैसे ही `staging` या `main` पर कोड पहुंचेगा, GitHub Actions स्वतः वेबसाइट बिल्ड करके Vercel पर लाइव कर देगा।
+## GitHub Pages पर स्वचालित होस्टिंग (बिना किसी फोन नंबर या टोकन के)
+`.github/workflows/deploy.yml` अब **GitHub Pages** के लिए सेट है — इसमें किसी अतिरिक्त अकाउंट, फोन नंबर या Secret की आवश्यकता नहीं है:
+1. GitHub रिपॉजिटरी की **Settings → Pages → Build and deployment → Source** में **GitHub Actions** चुनें।
+2. `staging` से `main` में Pull Request मर्ज करते ही वेबसाइट स्वतः लाइव हो जाएगी:
+   `https://akhandakaravritti.github.io/tgt-24/`
