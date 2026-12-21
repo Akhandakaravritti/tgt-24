@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { useLanguage } from '../context/LanguageContext';
 import {
   AlertOctagon,
   BookOpen,
@@ -18,6 +19,7 @@ interface NotesViewProps {
 }
 
 export const NotesView: React.FC<NotesViewProps> = ({ revisedUnits, onToggleRevised }) => {
+  const { t } = useLanguage();
   const [sectionFilter, setSectionFilter] = useState<'all' | 'math' | 'gs'>('all');
   const [query, setQuery] = useState('');
   const [openId, setOpenId] = useState<string>('M3');
@@ -44,14 +46,17 @@ export const NotesView: React.FC<NotesViewProps> = ({ revisedUnits, onToggleRevi
           <div>
             <h2 className="text-xl font-extrabold text-slate-900 flex items-center gap-2">
               <BookOpen className="w-5 h-5 text-indigo-600" />
-              <span>संपूर्ण पाठ्यक्रम अध्ययन नोट्स (12 गणित + 3 सामान्य ज्ञान इकाइयाँ)</span>
+              <span>{t('संपूर्ण पाठ्यक्रम अध्ययन नोट्स (12 गणित + 3 सामान्य ज्ञान इकाइयाँ)', 'Complete Syllabus Study Notes (12 Math + 3 GS Units)')}</span>
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
-              बिना किसी संक्षिप्तिकरण (Zero Abbreviations) के विस्तृत अवधारणाएँ, KaTeX सूत्र, Trap Alerts व Hinglish शॉर्टकट्स।
+              {t(
+                'बिना किसी संक्षिप्तिकरण (Zero Abbreviations) के विस्तृत अवधारणाएँ, KaTeX सूत्र, Trap Alerts व Hinglish शॉर्टकट्स।',
+                'Detailed concepts with zero abbreviations, KaTeX formulas, negative-marking Trap Alerts & solved examples.'
+              )}
             </p>
           </div>
           <div className="text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 px-3 py-1.5 rounded-xl shrink-0">
-            पुनरावृत्ति पूर्ण: {revisedUnits.length} / {allModules.length} इकाइयाँ
+            {t('पुनरावृत्ति पूर्ण:', 'Revised:')} {revisedUnits.length} / {allModules.length}
           </div>
         </div>
 

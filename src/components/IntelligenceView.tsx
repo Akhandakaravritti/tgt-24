@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useLanguage } from '../context/LanguageContext';
 import {
   AlertTriangle,
   Award,
@@ -18,6 +19,7 @@ import {
 } from '../data/examIntelligence';
 
 export const IntelligenceView: React.FC = () => {
+  const { t } = useLanguage();
   const [now, setNow] = useState(() => Date.now());
   const [attempted, setAttempted] = useState(102);
   const [accuracyPct, setAccuracyPct] = useState(82);
@@ -52,25 +54,30 @@ export const IntelligenceView: React.FC = () => {
               <span>{EXAM_METADATA.advtNo} • {EXAM_METADATA.subjectCode}</span>
             </div>
             <h2 className="text-xl sm:text-3xl font-extrabold tracking-tight leading-snug">
-              UPESSC UP TGT गणित (24 दिसंबर 2026) — समिति पैटर्न व क्रैक स्ट्रेटेजी
+              {t(
+                'UPESSC UP TGT गणित (24 दिसंबर 2026) — समिति पैटर्न व क्रैक स्ट्रेटेजी',
+                'UPESSC UP TGT Mathematics (24 Dec 2026) — Committee Pattern & Crack Strategy'
+              )}
             </h2>
             <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-              नए आयोग (UPESSC प्रयागराज) ने पहली बार <strong className="text-amber-300">30 सामान्य ज्ञान + 90 गणित = 120 प्रश्न (360 अंक)</strong> और{' '}
-              <strong className="text-rose-300">−1 अंक (1/3 ऋणात्मक अंकन)</strong> लागू किया है। बिना साक्षात्कार के 100% चयन इसी 2 घंटे की लिखित परीक्षा से होगा।
+              {t(
+                'नए आयोग (UPESSC प्रयागराज) ने पहली बार 30 सामान्य ज्ञान + 90 गणित = 120 प्रश्न (360 अंक) और −1 अंक (1/3 ऋणात्मक अंकन) लागू किया है। बिना साक्षात्कार के 100% चयन इसी 2 घंटे की लिखित परीक्षा से होगा।',
+                'UPESSC Prayagraj introduced 30 General Studies + 90 Mathematics = 120 MCQs (360 Marks) with −1 (1/3rd) negative marking for the first time. 100% selection is strictly based on this 2-hour OMR exam (No Interview).'
+              )}
             </p>
           </div>
 
           <div className="bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/15 shrink-0">
             <div className="flex items-center gap-2 text-xs font-semibold text-amber-300 mb-2">
               <CalendarClock className="w-4 h-4" />
-              <span>24 दिसंबर 2026 परीक्षा उल्टी गिनती</span>
+              <span>{t('24 दिसंबर 2026 परीक्षा उल्टी गिनती', '24 Dec 2026 Exam Countdown')}</span>
             </div>
             <div className="grid grid-cols-4 gap-2 text-center">
               {[
-                { label: 'दिन', val: days },
-                { label: 'घंटे', val: hours },
-                { label: 'मिनट', val: mins },
-                { label: 'सेकंड', val: secs }
+                { label: t('दिन', 'Days'), val: days },
+                { label: t('घंटे', 'Hrs'), val: hours },
+                { label: t('मिनट', 'Mins'), val: mins },
+                { label: t('सेकंड', 'Secs'), val: secs }
               ].map((b) => (
                 <div key={b.label} className="bg-slate-950/70 rounded-xl px-3 py-2 border border-white/10">
                   <div className="text-xl sm:text-2xl font-extrabold text-white tabular-nums">
