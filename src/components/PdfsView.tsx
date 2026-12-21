@@ -1,5 +1,6 @@
 import React from 'react';
 import { Download, FileCheck2, FileText, Printer } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 
 const PDF_PACKS = [
   {
@@ -33,15 +34,19 @@ const PDF_PACKS = [
 ];
 
 export const PdfsView: React.FC = () => {
+  const { t } = useLanguage();
   return (
     <div className="space-y-5">
       <div className="rounded-2xl bg-gradient-to-r from-indigo-950 to-slate-900 text-white p-5 sm:p-6 shadow-md">
         <h2 className="text-xl sm:text-2xl font-extrabold flex items-center gap-2">
           <FileText className="w-6 h-6 text-amber-300" />
-          <span>प्रिंट-योग्य ऑफलाइन PDF डाउनलोड केंद्र (शुद्ध देवनागरी व गणितीय सूत्र)</span>
+          <span>{t('प्रिंट-योग्य ऑफलाइन PDF डाउनलोड केंद्र (शुद्ध देवनागरी व गणितीय सूत्र)', 'Printable Offline PDF Download Center (Devanagari & KaTeX)')}</span>
         </h2>
         <p className="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed max-w-3xl">
-          ये सभी PDF फाइलें उच्च-गुणवत्ता वाले देवनागरी टाइपोग्राफी और KaTeX गणितीय समीकरणों के साथ तैयार की गई हैं ताकि आप बिना इंटरनेट के मोबाइल पर पढ़ सकें या प्रिंट निकाल सकें।
+          {t(
+            'ये सभी PDF फाइलें उच्च-गुणवत्ता वाले देवनागरी टाइपोग्राफी और KaTeX गणितीय समीकरणों के साथ तैयार की गई हैं ताकि आप बिना इंटरनेट के मोबाइल पर पढ़ सकें या प्रिंट निकाल सकें।',
+            'All PDFs are typeset with crisp Devanagari typography and KaTeX equations so you can study offline or print them.'
+          )}
         </p>
       </div>
 
